@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM laneNames exact spec: 25 entries, entry l is prefix_\"_\"decimalNumeral l, exact membership, first/last _0/_24",
+  "research_direction": "Pinned leanVM verifier layout conformance: laneNames exact lane-column name specification.",
+  "claim": "Over leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, for every prefix p: (1) (laneNames p).length = 25; (2) for l < 25, entry l of laneNames p is p ++ \"_\" ++ decimalNumeral l; (3) s is in laneNames p iff s = p ++ \"_\" ++ decimalNumeral l for some l < 25; (4) the first entry is p ++ \"_0\" and the last is p ++ \"_24\". So laneNames \"in\" is exactly in_0..in_24 and laneNames \"out\" is exactly out_0..out_24, the fifty value-lane columns keccakColumns concatenates and whose positions fix keccakIn/keccakOut/keccakCnt via columnIndexByName.",
+  "novelty": "Checked 2026-12-14: GitHub code search and issue/PR search for laneNames in MuncleUscles/verified-ethereum both return 0 hits, and no submission or artifact among the 556 research records mentions laneNames. Adjacent credited work specifies columnIndexByName itself and Keccak lane permutations/postconditions, but none specifies the laneNames generator: its length, entrywise names, exact membership, or endpoints. The pinned upstream defines laneNames at formal/Statement/Verifier/Layout.lean lines 216-217 without accompanying lemmas; this packages its exact behaviour into one theorem.",
+  "limitations": "Specification of the name generator only: it does not prove keccakColumns ordering beyond the laneNames blocks, that columnIndexByName resolves in_0/out_0/cnt_0 to the intended positions, or that any table or verifier consumer indexes the lanes correctly. decimalNumeral values are used as-is except at 0 and 24.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Verifier/Layout.lean#L216-L217",
+      "relationship": "Pinned upstream definition of laneNames (lines 216-217), used by keccakColumns to build the in_0..in_24 and out_0..out_24 columns; the artifact imports this definition directly and specifies it exactly."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Verifier/Layout.lean#L216-L217",
+        "title": "leanVM verifier layout (laneNames)",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Source of the pinned laneNames definition this bundle specifies.",
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission and supplies laneNames at formal/Statement/Verifier/Layout.lean lines 216-217."
+      }
+    ],
+    "discovery_basis": "Novelty re-checked 2026-12-14 before writing: GitHub code search and issue/PR search for laneNames in MuncleUscles/verified-ethereum returned 0 hits; grep of the 556 research submissions/artifacts at research head 779735c found no laneNames mention. Candidate selected as a small novel specification of a pinned layout generator whose output positions determine keccakIn/keccakOut/keccakCnt. Proof drafted by Muse Spark (Meta AI) for the account holder; no local Lean run, verification is the hosted preflight plus the isolated worker Lean check after submission."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0f37dea414fc43d54485d2430569f48beb486a25",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Proof drafted by Muse Spark (Meta AI) for the account holder; novelty re-checked 2026-12-14 (0 hits); assembled as a two-file formal bundle."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-lanenames-spec.json",
+    "reproduce": "Hosted preflight: comment Open-Mathematics-Check on the PR (static bundle validation; Lean is checked by the isolated worker after the signed claim is submitted). Local format check: pnp check research/submissions/leanvm-lanenames-spec.json. Artifact imports Statement.Verifier.Layout and Mathlib.Tactic, no sorry, no native_decide; theorem LaneNamesConformance.result."
+  }
+}
